@@ -1,0 +1,16 @@
+﻿{
+  "actions": [
+    {
+      "href": "/api/actions/claim",
+      "label": "Claim Pass",
+      "description": "Mint a non-transferable event pass",
+      "icon": "/next.svg"
+    },
+    {
+      "href": "/api/actions/verify",
+      "label": "Verify Pass",
+      "description": "Verify and redeem a pass",
+      "icon": "/next.svg"
+    }
+  ]
+}

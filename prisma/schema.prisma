@@ -1,0 +1,42 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  engineType = "binary"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Event {
+  id        String   @id @default(cuid())
+  name      String
+  mintAddress String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  tickets   Ticket[]
+}
+
+model Ticket {
+  id                String       @id @default(cuid())
+  eventId           String
+  event             Event        @relation(fields: [eventId], references: [id])
+  owner             String
+  mintAddress       String
+  status            TicketStatus @default(ISSUED)
+  issuedAt          DateTime     @default(now())
+  redeemedAt        DateTime?
+  redeemedBy        String?
+  mintTxSignature   String?
+  redeemTxSignature String?
+
+  @@unique([eventId, owner])
+  @@unique([mintAddress])
+}
+
+enum TicketStatus {
+  ISSUED
+  REDEEMED
+}
